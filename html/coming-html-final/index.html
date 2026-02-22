@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zaphira Bebes - Tu tienda online de ropa para bebés. Sitio web disponible pronto.">
+    <title>Zaphira Bebes - Próximamente</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
+    <link rel="apple-touch-icon" href="../imgs/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="coming-soon-container">
+        <header class="header">
+            <img src="../imgs/logo-stacked-sin-fondo.png" alt="Zaphira Bebes Logo" class="logo">
+        </header>
+
+        <main class="main-content">
+            <div class="glass-card">
+                <span class="badge">Próximamente</span>
+                <h1 class="title">¡Nuestro nuevo sitio web estará disponible pronto!</h1>
+                <p class="subtitle">Estamos preparando una tienda online hermosa con la mejor ropita para tu bebé.</p>
+
+                <div class="form-container">
+                    <p class="form-instruction">Déjanos tu correo y te avisaremos cuando estemos en línea:</p>
+                    <form id="contactForm" class="contact-form">
+                        <div class="input-group">
+                            <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" name="email" placeholder="Tu correo electrónico" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="message" name="message" placeholder="¿Tienes alguna consulta? (Opcional)" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            Avisarme <span class="arrow">→</span>
+                        </button>
+                    </form>
+                    <div id="formMessage" class="form-message hidden">
+                        <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        ¡Gracias! Te avisaremos cuando estemos listos.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="decorative-circles line-1"></div>
+        <div class="decorative-circles line-2"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

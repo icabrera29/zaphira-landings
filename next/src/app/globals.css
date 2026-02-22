@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@layer base {
+    :root {
+        --primary: #F09B9C;
+        --primary-light: #fde9e9;
+        --primary-dark: #e57a7b;
+        --secondary: #88BFE0;
+        --secondary-light: #e7f2f9;
+        --secondary-dark: #6aa8cf;
+        --text-main: #333333;
+        --text-muted: #666666;
+        --bg-color: #fdfdfd;
+    }
+
+    body {
+        background-color: var(--secondary-light);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+}
+
+@layer utilities {
+    .coming-soon-container {
+        @apply flex-1 flex flex-col items-center justify-center relative p-8 z-10;
+    }
+
+    .decorative-circles {
+        @apply absolute rounded-full -z-10 blur-[80px] opacity-60;
+        animation: float 10s ease-in-out infinite alternate;
+    }
+
+    .line-1 {
+        @apply w-[300px] h-[300px];
+        background: var(--primary);
+        top: -50px;
+        right: -50px;
+    }
+
+    .line-2 {
+        @apply w-[400px] h-[400px];
+        background: var(--secondary);
+        bottom: -100px;
+        left: -100px;
+        animation-delay: -5s;
+    }
+
+    .header-animate {
+        animation: fadeDown 1s ease-out;
+    }
+
+    .logo-img {
+        @apply max-w-[250px] h-auto drop-shadow-sm;
+    }
+
+    .main-content {
+        @apply w-full max-w-[600px] z-20;
+        animation: fadeUp 1s ease-out 0.2s both;
+    }
+
+    .glass-card {
+        @apply rounded-3xl p-12 text-center shadow-[0_20px_40px_rgba(0,0,0,0.05)];
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .badge-label {
+        @apply inline-block px-4 py-2 font-bold text-sm uppercase tracking-wider rounded-full mb-6;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+    }
+
+    .title-text {
+        @apply text-4xl font-bold mb-4 leading-tight;
+        color: var(--secondary-dark);
+    }
+
+    .subtitle-text {
+        @apply text-lg mb-8;
+        color: var(--text-muted);
+    }
+
+    .form-instruction {
+        @apply text-[0.95rem] font-semibold mb-4 text-left;
+        color: var(--text-main);
+    }
+
+    .contact-form {
+        @apply flex flex-col gap-4 text-left;
+    }
+
+    .form-input {
+        @apply w-full py-4 px-5 border-2 border-transparent rounded-xl font-[inherit] text-base transition-all duration-300;
+        background: #f9f9f9;
+        color: var(--text-main);
+    }
+
+    .form-input::placeholder {
+        color: #a0a0a0;
+    }
+
+    .form-input:focus {
+        @apply outline-none bg-white;
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 4px var(--secondary-light);
+    }
+
+    .submit-btn {
+        @apply flex items-center justify-center gap-2 text-white border-none py-4 px-8 text-lg font-bold rounded-xl cursor-pointer transition-all duration-300 mt-2;
+        background: var(--primary);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(240, 155, 156, 0.3);
+        background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+        @apply bg-[#e0e0e0] cursor-not-allowed transform-none shadow-none;
+    }
+
+    .submit-arrow {
+        @apply transition-transform duration-300;
+    }
+
+    .submit-btn:hover:not(:disabled) .submit-arrow {
+        transform: translateX(4px);
+    }
+
+    .form-message {
+        @apply mt-6 p-4 rounded-xl flex items-center justify-center gap-2 font-semibold;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .form-message.success {
+        @apply bg-[#e6f9e6] text-[#2e7d32] border border-[#c8e6c9];
+    }
+
+    .form-message.error {
+        @apply bg-[#fde9e9] text-[#c62828] border border-[#ffcdd2];
+    }
+
+    .success-icon {
+        @apply w-5 h-5;
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.05); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
