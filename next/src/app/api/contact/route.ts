@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     const toEmail = process.env.CONTACT_EMAIL || 'hola@zaphirabebes.com';
 
     const data = await resend.emails.send({
-      from: 'Zaphira Landing <onboarding@resend.dev>', // Replace with verified domain in production
+      from: 'Zaphira Landing <info@zaphirabebes.com>', // Replace with verified domain in production
       to: [toEmail],
       replyTo: email,
       subject: subject || 'Nueva consulta desde Landing Zaphira',
